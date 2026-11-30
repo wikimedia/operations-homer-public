@@ -423,6 +423,17 @@ cr2-drmrs.wikimedia.org:
         RRC21: {4: 37.49.232.30, 6: 2001:7f8:54:5::30}
     rib_sharding: true
 
+
+cloudsw3-c8-eqiad.mgmt.eqiad.wmnet:
+  config:
+    capirca:
+      - srl-common-loopback
+
+cloudsw3-d5-eqiad.mgmt.eqiad.wmnet:
+  config:
+    capirca:
+      - srl-common-loopback
+
 # access switches
 asw2-a-eqiad.mgmt.eqiad.wmnet:
   config:
