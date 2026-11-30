@@ -220,7 +220,7 @@ def get_srl_l3_subints(interface_subs: dict, data: dict) -> list:
     for subint_name, subint_data in interface_subs.items():
         subint_index = int(subint_name.split(".")[-1])
         subint_conf = get_srl_routed_subint(subint_index, subint_data, data)
-        if subint_data["parent"]["name"].startswith("ethernet-1"):
+        if subint_data["parent"]["name"].startswith(("ethernet-1", "lag")):
             subint_conf["vlan"] = {"encap": {"single-tagged": {"vlan-id": subint_index}}}
         subinterfaces.append(subint_conf)
     return subinterfaces
