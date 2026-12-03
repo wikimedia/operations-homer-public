@@ -19,6 +19,28 @@ filters:
         restrict-address-family: inet6
         counter: special-ranges-in
         action: deny
+      - name: ip_options
+        comment: |-
+          T443214 Drop packets with IP Options set in them
+        restrict-address-family: inet
+        verbatim:
+          juniper: |-
+            term ip_options {
+                from {
+                    ip-options any;
+                }
+                then {
+                    count drop-ipv4-options;
+                    discard;
+                }
+            }
+      - name: drop-unexpected-v6
+        comment: |-
+          T443214 Drop next-headers from unused IPv6 protocols
+        restrict-address-family: inet6
+        protocol-except: tcp udp icmpv6 fragment
+        counter: drop-unexpected-v6
+        action: deny
       - name: allow_peers
         comment: |-
           Allow traffic from configured BGP peers
