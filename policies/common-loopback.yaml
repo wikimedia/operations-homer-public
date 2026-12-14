@@ -78,7 +78,7 @@ filters:
         action: accept
       - name: allow_ok_icmp4
         protocol: icmp
-        icmp-type: echo-request echo-reply unreachable time-exceeded source-quench
+        icmp-type: echo-request echo-reply unreachable time-exceeded
         policer: policer-2m
         action: accept
       - name: deny_ra
