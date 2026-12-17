@@ -45,7 +45,7 @@ class SrlBgp(BaseNokiaRpc):
                         peer_as=self._data["asn"],
                     )
                 )
-                bgp_config["neighbor"].extend(self._get_ibgp_neighbors(ibgp_data))
+            bgp_config["neighbor"].extend(self._get_ibgp_neighbors(ibgp_data))
             if ibgp_data.get("rr", False):
                 bgp_config["route-reflector"] = {"cluster-id": self._data["router_id"]}
 
